@@ -26,18 +26,11 @@ company.domain
 │             │  domains → contacts + LinkedIn URLs
 └──────┬──────┘
        │
-       ▼
-┌─────────────┐
-│ 3. Eazyreach│  Resolve LinkedIn → verified work email
-│             │  LinkedIn URLs → real email addresses
-└──────┬──────┘
-       │
-       ▼
   ⚡ CHECKPOINT — Review contacts before emails fire
        │
        ▼
 ┌─────────────┐
-│  4. Brevo   │  Send personalized outreach emails
+│  3. Brevo   │  Send personalized outreach emails
 │             │  emails → sent with custom copy per contact
 └─────────────┘
 ```
@@ -75,9 +68,8 @@ Open `.env` and fill in your API keys:
 ```env
 OCEAN_API_KEY=...
 PROSPEO_API_KEY=...
-EAZYREACH_API_KEY=...
 BREVO_API_KEY=...
-
+GEMINI_API_KEY=...
 SENDER_NAME=Your Name
 SENDER_EMAIL=you@yourdomain.com
 ```
@@ -101,7 +93,7 @@ outreach-pipeline/
 ├── stages/
 │   ├── ocean.py             # Stage 1: Lookalike companies via Ocean.io
 │   ├── prospeo.py           # Stage 2: Decision-makers via Prospeo
-│   ├── eazyreach.py         # Stage 3: Email resolution via Eazyreach
+│   ├── personalizer.py      # Stage 3: AI personalizatoin
 │   └── brevo.py             # Stage 4: Send emails via Brevo
 │
 └── utils/
